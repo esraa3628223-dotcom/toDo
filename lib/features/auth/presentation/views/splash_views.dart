@@ -5,7 +5,6 @@ import 'package:untitled12/core/utils/app_colors.dart';
 import 'package:untitled12/core/utils/app_text_styles.dart';
 
 import '../../../../../core/helper/mu_navigator.dart';
-import '../../../core/helper/mu_navigator.dart';
 import 'lets_start_views.dart';
 
 class SplashView extends StatefulWidget {
@@ -26,23 +25,27 @@ class _SplashViewState extends State<SplashView> {
 
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SvgPicture.asset(AppAssets.logo),
-          SizedBox(height: 44,),
-          Text('TODO',
-          style: TextStyle(
-            color: AppColors.primary,
-            fontWeight: AppFontWeight.black,
-            fontSize: 36
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Center(
+          child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(AppAssets.logo),
 
-          )
-            ,),
+            SizedBox(height: 24,),
+            Text('TODO',
+            style: TextStyle(
+              color: AppColors.primary,
+              fontWeight: AppFontWeight.black,
+              fontSize: 36
+
+            )
+              ,),
 
 
-        ],
+          ],
+          ),
         ),
       ),
     );

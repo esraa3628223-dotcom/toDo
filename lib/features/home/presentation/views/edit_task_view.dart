@@ -57,7 +57,7 @@ class _EditTaskViewState extends State<EditTaskView> {
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         centerTitle: true,
-        title: const Text("Task Details"),
+        title: const Text("Edit Task"),
 
         actions: [
           Padding(
@@ -139,7 +139,7 @@ class _EditTaskViewState extends State<EditTaskView> {
                         "In Progress",
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: AppFontWeight.light,
+                          fontWeight: AppFontWeight.regular,
                           color: AppColors.black,
                         ),
                       ),
@@ -151,7 +151,7 @@ class _EditTaskViewState extends State<EditTaskView> {
                         style: TextStyle(
                           fontSize: 14,
                           color: AppColors.black,
-                          fontWeight: AppFontWeight.light,
+                          fontWeight: AppFontWeight.regular,
                         ),
                       ),
                     ],
@@ -272,6 +272,7 @@ class _EditTaskViewState extends State<EditTaskView> {
               backgroundColor: Colors.white,
               textColor: AppColors.primary,
               borderColor: AppColors.primary,
+              borderWidth: .5,
             )
           ],
         ),

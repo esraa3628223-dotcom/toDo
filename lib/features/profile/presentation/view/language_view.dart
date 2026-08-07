@@ -6,16 +6,16 @@ class LanguageView extends StatefulWidget {
   const LanguageView({super.key});
 
   @override
-  State<LanguageView> createState() => _LanguageViewState();
+  State<LanguageView> createState() => LanguageViewState();
 }
 
-class _LanguageViewState extends State<LanguageView> {
+class LanguageViewState extends State<LanguageView> {
   bool isArabicSelected = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: const Text("Add Task"),
+          title: const Text("Settings"),
           centerTitle: true,
           leading: IconButton(
             icon: const Icon(
@@ -40,7 +40,7 @@ class _LanguageViewState extends State<LanguageView> {
                 color: AppColors.black,
               ),
               ),
-            SizedBox(width: 250,),
+            Spacer(),
 
             Container(
               decoration: BoxDecoration(

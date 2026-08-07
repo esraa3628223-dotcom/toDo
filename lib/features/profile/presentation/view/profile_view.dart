@@ -62,8 +62,8 @@ class _ProfileViewState extends State<ProfileView> {
                   "Hello!",
                   style: TextStyle(
                     color: AppColors.blackLight,
-                    fontSize: 12,
-                    fontWeight: AppFontWeight.light,
+                    fontSize: 14,
+                    fontWeight: AppFontWeight.regular,
                   ),
                 ),
 
@@ -71,8 +71,8 @@ class _ProfileViewState extends State<ProfileView> {
                   currentUsername ?? "",
                   style: TextStyle(
                     color: AppColors.black,
-                    fontSize: 16,
-                    fontWeight: AppFontWeight.regular,
+                    fontSize: 18,
+                    fontWeight: AppFontWeight.semiBold,
                   ),
                 ),
               ],

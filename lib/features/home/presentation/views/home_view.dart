@@ -59,121 +59,145 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
 
-              Row(
+                Row(
 
-                children: [
-                  GestureDetector(
-                    onTap: () async {
-                      var result = await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ProfileView(),
+                  children: [
+                    GestureDetector(
+                      onTap: () async {
+                        var result = await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ProfileView(),
+                          ),
+                        );
+
+                        if (result == true) {
+                          setState(() {});
+                        }
+                      },
+                      child: const CircleAvatar(
+                        radius: 25,
+                        backgroundImage:
+                        AssetImage('assets/images/flag.png'
                         ),
-                      );
-
-                      if (result == true) {
-                        setState(() {});
-                      }
-                    },
-                    child: const CircleAvatar(
-                    radius: 25,
-                    backgroundImage:
-                    AssetImage('assets/images/flag.png'
-                    ),
                       ),
-        ),
+                    ),
 
-                   SizedBox(width: 15),
+                    SizedBox(width: 15),
 
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Hello!",
+                          style: TextStyle(
+                            color: AppColors.blackLight,
+                            fontSize: 14,
+                            fontWeight: AppFontWeight.regular,
+                          ),
+                        ),
+
+                        Text(
+                          currentUsername ?? "",
+                          style: TextStyle(
+                            color: AppColors.black,
+                            fontSize: 18,
+                            fontWeight: AppFontWeight.semiBold,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                  ],
+
+                ),
+
+                const SizedBox(height: 24),
+
+                if (tasks.isNotEmpty) ...[
+                  Row(
                     children: [
                       Text(
-                        "Hello!",
+                        "Tasks",
                         style: TextStyle(
-                          color: AppColors.blackLight,
-                          fontSize: 12,
-                          fontWeight: AppFontWeight.light,
+                          fontSize: 24,
+                          fontWeight: AppFontWeight.bold,
+                          color: AppColors.black,
                         ),
                       ),
 
-                      Text(
-                        currentUsername ?? "",
-                        style: TextStyle(
-                          color: AppColors.black,
-                          fontSize: 16,
-                          fontWeight: AppFontWeight.regular,
+                      const SizedBox(width: 12),
+
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.green.shade100,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          "${tasks.length}",
+                          style: const TextStyle(
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
                     ],
                   ),
 
+                  const SizedBox(height: 20),
                 ],
 
-              ),
-
-              const SizedBox(height: 25),
-
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  "Tasks",
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: AppFontWeight.bold,
-                    color: AppColors.black,
+                Expanded(
+                  child: isLoading
+                      ? const Center(
+                    child: CircularProgressIndicator(),
+                  )
+                      : tasks.isEmpty
+                      ? const EmptyTask()
+                      : ListView.builder(
+                    itemCount: tasks.length,
+                    itemBuilder: (context, index) {
+                      return TaskItem(
+                        task: tasks[index],
+                      );
+                    },
                   ),
                 ),
-              ),
-
-              const SizedBox(height: 20),
-
-              Expanded(
-                child: isLoading
-                    ? const Center(
-                  child: CircularProgressIndicator(),
-                )
-                    : tasks.isEmpty
-                    ? const EmptyTask()
-                    : ListView.builder(
-                  itemCount: tasks.length,
-                  itemBuilder: (context, index) {
-                    return TaskItem(
-                      task: tasks[index],
-                    );
-                  },
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
 
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.primary,
-        onPressed: () async {
-          var result = await Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const AddTaskView(),
-            ),
-          );
+        floatingActionButton: FloatingActionButton(
+            backgroundColor: AppColors.primary,
+            onPressed: () async {
+              var result = await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AddTaskView(),
+                ),
+              );
 
-          if (result == true) {
-            getTasks();
-          }
-        },
-        child: const Icon(
-          Icons.note_add_outlined,
-          color: Colors.white,
-)
-)
-);
-}
+              if (result == true) {
+                getTasks();
+              }
+            },
+            child: const Icon(
+              Icons.note_add_outlined,
+              color: Colors.white,
+            )
+        )
+    );
+  }
 }

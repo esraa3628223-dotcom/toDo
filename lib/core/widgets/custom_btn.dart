@@ -10,6 +10,7 @@ class CustomBtn extends StatelessWidget {
     this.backgroundColor,
     this.textColor,
     this.borderColor,
+    this.borderWidth = 0,
   });
 
   final String text;
@@ -18,6 +19,8 @@ class CustomBtn extends StatelessWidget {
   final Color? backgroundColor;
   final Color? textColor;
   final Color? borderColor;
+  final double borderWidth;
+
 
   @override
   Widget build(BuildContext context) {
@@ -34,19 +37,19 @@ class CustomBtn extends StatelessWidget {
                   ? BorderSide.none
                   : BorderSide(
                 color: borderColor!,
-                width: 2,
+                width: 1,
               ),
             ),
             shadowColor: AppColors.primary,
-            elevation: 15,
+            elevation: 6,
           ),
           onPressed: onPressed,
           child: Text(
             text,
             style: TextStyle(
               color: textColor ?? AppColors.white,
-              fontSize: 19,
-              fontWeight: AppFontWeight.light,
+              fontSize: 20,
+              fontWeight: AppFontWeight.regular,
             ),
           ),
         ),

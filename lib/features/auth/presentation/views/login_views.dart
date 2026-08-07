@@ -9,8 +9,6 @@ import 'package:untitled12/features/home/presentation/views/home_view.dart';
 import '../../../../core/helper/mu_navigator.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/widgets/custom_btn.dart';
-import '../../../profile/presentation/view/change_password_view.dart';
-import '../../data/repo/auth_repo.dart';
 import '../cubit/login_cubit.dart';
 import '../cubit/login_state.dart';
 
